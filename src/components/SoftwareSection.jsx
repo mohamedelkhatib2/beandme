@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const softwareProjects = [
@@ -67,6 +67,7 @@ const softwareProjects = [
 
 export default function SoftwareSection() {
   const sectionRef = useRef(null);
+  const [activeFilter, setActiveFilter] = useState("all");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -81,83 +82,90 @@ export default function SoftwareSection() {
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <section id="software" className="py-24 bg-[#111111] relative overflow-hidden" ref={sectionRef}>
-      {/* Background Effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#6dc924]/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[150px]" />
-      </div>
+  const filtered = activeFilter === "all" ? softwareProjects : softwareProjects.filter(p => p.type === activeFilter);
 
-      <div className="container mx-auto px-5 relative z-10">
-        <div className="text-center mb-16 reveal">
-          {/* Logo */}
-          <div className="flex justify-center mb-8">
-            <div className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 backdrop-blur-sm inline-block">
-              <Image
-                src="/images/logo.webp"
-                alt="BrandMe"
-                width={180}
-                height={60}
-                className="h-14 w-auto object-contain"
-              />
-            </div>
+  return (
+    <section id="portfolio" className="py-24 bg-gray-50 border-b border-gray-100 relative overflow-hidden" ref={sectionRef}>
+
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
+        
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+          <div>
+            <span className="section-tag mb-4">أعمالنا</span>
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mt-4 leading-tight">
+              أعمال تتحدث عن نفسها
+            </h2>
+            <p className="text-gray-500 text-lg mt-4 max-w-lg leading-relaxed">
+              استعرض أحدث المواقع والتطبيقات التي قمنا بتطويرها بأحدث التقنيات البرمجية لتلبية احتياجات السوق الرقمي.
+            </p>
           </div>
-          <span className="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-bold px-5 py-2 rounded-full mb-4 border border-white/10 backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-[#6dc924] animate-pulse"></span>
-            قسم البرمجيات
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6">
-            حلول برمجية <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6dc924] to-emerald-400">مبتكرة</span>
-          </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            استعرض أحدث المواقع والتطبيقات التي قمنا بتطويرها بأحدث التقنيات البرمجية لتلبية احتياجات السوق الرقمي وتحقيق نمو حقيقي.
-          </p>
+
+          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+            {[
+              { id: "all", label: "الكل" },
+              { id: "web", label: "مواقع إلكترونية" },
+              { id: "app", label: "تطبيقات جوال" }
+            ].map((f) => (
+              <button
+                key={f.id}
+                onClick={() => setActiveFilter(f.id)}
+                className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-bold transition-all ${
+                  activeFilter === f.id
+                    ? "bg-[#6dc924] text-white shadow-md shadow-green-100"
+                    : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          {softwareProjects.map((project, index) => (
+        {/* Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filtered.map((project, index) => (
             <a 
               key={project.id}
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="reveal group relative bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:bg-white/10 transition-all duration-500 flex flex-col h-full cursor-pointer block"
-              style={{ transitionDelay: `${index * 150}ms` }}
+              className="reveal group bg-white border border-gray-100 rounded-3xl overflow-hidden hover:shadow-xl hover:border-[#c8e6a0] transition-all duration-300 flex flex-col h-full cursor-pointer block"
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* Image Container */}
-              <div className="relative h-64 w-full overflow-hidden p-6 pb-0 flex justify-center items-end">
-                <div className={`absolute inset-0 bg-gradient-to-b ${project.color} opacity-20 group-hover:opacity-30 transition-opacity duration-500`} />
-                <div className="relative w-full h-full rounded-t-xl overflow-hidden transform group-hover:translate-y-[-10px] transition-transform duration-500 shadow-2xl">
+              <div className="relative h-56 w-full overflow-hidden bg-gray-100 p-4 pb-0 flex justify-center items-end">
+                <div className="relative w-full h-full rounded-t-xl overflow-hidden transform group-hover:scale-105 transition-transform duration-500 shadow-sm border border-gray-200/50">
                   <Image
                     src={project.img}
                     alt={project.title}
                     fill
                     className="object-cover object-top"
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-8 flex-1 flex flex-col">
+              <div className="p-6 flex-1 flex flex-col">
                 <div className="flex gap-2 mb-4 flex-wrap">
                   {project.tech.map((t, i) => (
-                    <span key={i} className="text-xs font-bold text-gray-300 bg-white/5 px-3 py-1 rounded-full border border-white/10">
+                    <span key={i} className="text-xs font-bold text-[#3d8a10] bg-[#f0fce8] px-3 py-1 rounded-full border border-[#c8e6a0]">
                       {t}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[#6dc924] transition-colors">
+                <h3 className="text-xl font-black text-gray-900 mb-3 group-hover:text-[#6dc924] transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+                <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-1">
                   {project.desc}
                 </p>
-                <div className="flex items-center justify-between w-full text-white font-bold group/btn">
-                  <span>زيارة المشروع</span>
-                  <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover/btn:bg-[#6dc924] transition-colors">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5 -scale-x-100">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
+                <div className="flex items-center justify-between w-full text-gray-900 font-bold text-sm group/btn">
+                  <span className="group-hover:text-[#6dc924] transition-colors">زيارة المشروع</span>
+                  <span className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center group-hover/btn:bg-[#6dc924] group-hover/btn:text-white transition-colors border border-gray-100">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4 -scale-x-100">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                     </svg>
                   </span>
                 </div>

@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
-import PortfolioSection from "@/components/PortfolioSection";
 import StepsSection from "@/components/StepsSection";
 import SoftwareSection from "@/components/SoftwareSection";
 import AboutSection from "@/components/AboutSection";
@@ -27,9 +26,8 @@ export default function Home() {
       <main id="main-content">
         <HeroSection />
         <ServicesSection />
-        <PortfolioSection />
-        <StepsSection />
         <SoftwareSection />
+        <StepsSection />
         <AboutSection />
         <TestimonialsSection />
         <ContactSection />
