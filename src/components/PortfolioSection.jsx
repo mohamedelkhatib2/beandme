@@ -4,10 +4,10 @@ import Image from "next/image";
 
 const categories = ["الكل", "تصميم مواقع", "هوية بصرية", "تطبيقات جوال"];
 const portfolio = [
-  { id: 1, title: "منصة تعليمية متكاملة", cat: "تصميم مواقع", img: "/images/portfolio1.jpg", client: "أكاديمية المستقبل", stats: { label: "زيادة الزيارات", val: "+120%" } },
-  { id: 2, title: "تطبيق توصيل سريع", cat: "تطبيقات جوال", img: "/images/portfolio2.jpg", client: "QuickDeliver", stats: { label: "تحميل التطبيق", val: "+50K" } },
-  { id: 3, title: "تطوير هوية مطعم", cat: "هوية بصرية", img: "/images/portfolio3.jpg", client: "مطعم ريحان", stats: { label: "تفاعل السوشيال", val: "+300%" } },
-  { id: 4, title: "متجر إلكتروني عصري", cat: "تصميم مواقع", img: "/images/portfolio4.jpg", client: "إليجانس فاشن", stats: { label: "معدل التحويل", val: "4.8%" } },
+  { id: 1, title: "منصة تعليمية متكاملة", cat: "تصميم مواقع", img: "/images/portfolio_ecommerce.png", client: "أكاديمية المستقبل", stats: { label: "زيادة الزيارات", val: "+120%" } },
+  { id: 2, title: "تطبيق توصيل سريع", cat: "تطبيقات جوال", img: "/images/portfolio_app.png", client: "QuickDeliver", stats: { label: "تحميل التطبيق", val: "+50K" } },
+  { id: 3, title: "تطوير هوية مطعم", cat: "هوية بصرية", img: "/images/portfolio_branding.png", client: "مطعم ريحان", stats: { label: "تفاعل السوشيال", val: "+300%" } },
+  { id: 4, title: "متجر إلكتروني عصري", cat: "تصميم مواقع", img: "/images/portfolio_marketing.png", client: "إليجانس فاشن", stats: { label: "معدل التحويل", val: "4.8%" } },
 ];
 
 export default function PortfolioSection() {
